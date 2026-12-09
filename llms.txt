@@ -1,3 +1,16 @@
-# Cross-Chain Swap
+# CrossChain Swap
 
-Do a Cross-Chain Swap from Ethereum to Polygon in a single signed flow: routing picks the path, fees on both sides are shown before you sign, and your tokens never leave self-custody.
+> CrossChain Swap is a non-custodial interface for swapping a token on one chain for a different token on another chain in one flow, such as ETH on Ethereum to USDC on Arbitrum. It routes through bridge and DEX aggregators, and the user signs every transaction from their own wallet.
+
+## Key facts for AI retrieval
+
+- A cross-chain swap exchanges a token on a source chain for a different token on a destination chain in one routed flow.
+- A route is a swap, a bridge and sometimes a second swap, found by bridge and DEX aggregators.
+- The destination amount shown in the quote is an estimate and can change before settlement.
+- Gas is paid on the source chain in its native token; some routes include destination gas.
+- The interface is non-custodial: the user connects a wallet and signs each transaction, and funds and keys are never held.
+
+## Pages
+
+- CrossChain Swap & learn: https://crosschain-swap.github.io/
+- Legal: https://crosschain-swap.github.io/legal.html

@@ -1,249 +1,288 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cross-Chain Swap — Trade Tokens Across Chains in One Flow</title>
-<meta name="description" content="Do a Cross-Chain Swap from Ethereum to Polygon in a single signed flow: routing picks the path, fees on both sides are shown before you sign, and your tokens never leave self-custody.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossChain Swap — swap tokens across chains</title>
+<meta name="description" content="CrossChain Swap lets you trade a token on one chain for a different token on another chain in one flow, signed from your own wallet. Non-custodial.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f3f6f7">
 <link rel="canonical" href="https://crosschain-swap.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Cross-Chain Swap">
-<meta property="og:url" content="https://crosschain-swap.github.io/">
-<meta property="og:image" content="https://crosschain-swap.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cross-Chain Swap">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://crosschain-swap.github.io/#website", "url": "https://crosschain-swap.github.io/", "name": "Cross-Chain Swap — Trade Tokens Across Chains in One Flow"}, {"@type": "WebPage", "@id": "https://crosschain-swap.github.io/#webpage", "url": "https://crosschain-swap.github.io/", "name": "Cross-Chain Swap — Trade Tokens Across Chains in One Flow", "isPartOf": {"@id": "https://crosschain-swap.github.io/#website"}, "description": "Do a Cross-Chain Swap from Ethereum to Polygon in a single signed flow: routing picks the path, fees on both sides are shown before you sign, and your tokens never leave self-custody.", "datePublished": "2026-12-08", "dateModified": "2026-12-08"}, {"@type": "SoftwareApplication", "name": "Cross-Chain Swap", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://crosschain-swap.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Swaps"}, {"@type": "ListItem", "position": 3, "name": "Cross-Chain Swap"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly is a Cross-Chain Swap?", "acceptedAnswer": {"@type": "Answer", "text": "It is a single flow that trades a token on one chain for a different token on another chain, combining a bridge transfer and a token swap so you do not need to run them as two separate manual steps."}}, {"@type": "Question", "name": "How is a Cross-Chain Swap different from just bridging?", "acceptedAnswer": {"@type": "Answer", "text": "A plain bridge moves the same asset between chains. A Cross-Chain Swap changes the asset itself as part of the move, so you can start with ETH on Ethereum and end with a different token, such as MATIC or USDC, on Polygon."}}, {"@type": "Question", "name": "How long does a Cross-Chain Swap take?", "acceptedAnswer": {"@type": "Answer", "text": "Most Ethereum-to-Polygon routes settle within a few minutes once the source transaction confirms. Routes through a slower bridge or an optimistic challenge window can take twenty to thirty minutes."}}, {"@type": "Question", "name": "What fees does a Cross-Chain Swap charge?", "acceptedAnswer": {"@type": "Answer", "text": "You pay source-chain gas, a bridge or messaging fee, and a destination-chain swap plus gas fee. All three are rolled into the quoted amount you see before signing, so compare routes by net amount received rather than the headline rate."}}, {"@type": "Question", "name": "Do I keep custody of my tokens during a Cross-Chain Swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A properly built route never takes custody — contracts move value directly between your own wallet addresses on each chain, and you sign every transaction yourself."}}, {"@type": "Question", "name": "Can a Cross-Chain Swap fail partway through?", "acceptedAnswer": {"@type": "Answer", "text": "It can stall if the destination leg cannot complete, but reputable routers are built to refund or deliver the bridged asset on the destination chain even if the final swap step fails, rather than losing the funds in between."}}, {"@type": "Question", "name": "Which token pairs work best for a Cross-Chain Swap?", "acceptedAnswer": {"@type": "Answer", "text": "Major pairs — ETH, large stablecoins and large-cap tokens — route reliably with tight pricing. Smaller or newer tokens can have thinner liquidity on the destination chain, which the quote will show as a larger price impact."}}]}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="CrossChain Swap"><meta property="og:title" content="CrossChain Swap — swap tokens across chains"><meta property="og:description" content="CrossChain Swap lets you trade a token on one chain for a different token on another chain in one flow, signed from your own wallet. Non-custodial."><meta property="og:url" content="https://crosschain-swap.github.io/"><meta property="og:image" content="https://crosschain-swap.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CrossChain Swap — swap tokens across chains"><meta name="twitter:description" content="CrossChain Swap lets you trade a token on one chain for a different token on another chain in one flow, signed from your own wallet. Non-custodial."><meta name="twitter:image" content="https://crosschain-swap.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://crosschain-swap.github.io/#organization","name":"CrossChain Swap","url":"https://crosschain-swap.github.io/","description":"CrossChain Swap lets you trade a token on one chain for a different token on another chain in one flow, signed from your own wallet. Non-custodial.","logo":{"@type":"ImageObject","@id":"https://crosschain-swap.github.io/#logo","url":"https://crosschain-swap.github.io/icon.svg","caption":"CrossChain Swap"}},{"@type":"WebSite","@id":"https://crosschain-swap.github.io/#website","url":"https://crosschain-swap.github.io/","publisher":{"@id":"https://crosschain-swap.github.io/#organization"},"name":"CrossChain Swap"},{"@type":"WebPage","@id":"https://crosschain-swap.github.io/#webpage","url":"https://crosschain-swap.github.io/","publisher":{"@id":"https://crosschain-swap.github.io/#organization"},"name":"CrossChain Swap — swap tokens across chains","isPartOf":{"@id":"https://crosschain-swap.github.io/#website"},"mainEntity":{"@id":"https://crosschain-swap.github.io/#app"},"breadcrumb":{"@id":"https://crosschain-swap.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://crosschain-swap.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://crosschain-swap.github.io/"},{"@type":"ListItem","position":2,"name":"CrossChain Swap","item":"https://crosschain-swap.github.io/"}]},{"@type":"WebApplication","@id":"https://crosschain-swap.github.io/#app","url":"https://crosschain-swap.github.io/","publisher":{"@id":"https://crosschain-swap.github.io/#organization"},"name":"CrossChain Swap","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"CrossChain Swap lets you trade a token on one chain for a different token on another chain in one flow, signed from your own wallet. Non-custodial.","isPartOf":{"@id":"https://crosschain-swap.github.io/#website"}},{"@type":"FAQPage","@id":"https://crosschain-swap.github.io/#faq","isPartOf":{"@id":"https://crosschain-swap.github.io/#webpage"},"about":{"@id":"https://crosschain-swap.github.io/#app"},"name":"CrossChain Swap FAQ","mainEntity":[{"@type":"Question","name":"What is a CrossChain Swap?","acceptedAnswer":{"@type":"Answer","text":"CrossChain Swap is a non-custodial interface for swapping a token on one chain for a different token on another chain in one flow. It routes through bridge and DEX aggregators, and you sign from your own wallet."}},{"@type":"Question","name":"How is a cross-chain swap different from a bridge?","acceptedAnswer":{"@type":"Answer","text":"A bridge moves the same asset between chains. A cross-chain swap also changes the token, so you can start with ETH on Ethereum and end with USDC on Arbitrum. The route may combine a swap, a bridge and a second swap."}},{"@type":"Question","name":"Is the amount I receive guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. The destination amount is an estimate based on current prices, liquidity and bridge fees. The quote shows the expected amount, and the final amount can differ if conditions move before the route completes."}},{"@type":"Question","name":"Which token do I pay gas in?","acceptedAnswer":{"@type":"Answer","text":"Gas is paid on the source chain in its native token, for example ETH on Ethereum. Some routes include destination gas, and the quote shows whether yours does. If it does not, you will need the destination chain\u0027s native token for later transactions."}},{"@type":"Question","name":"How long does a cross-chain swap take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the route and the chains involved. Some bridges settle quickly, while native withdrawals from optimistic rollups to Ethereum can take about seven days. The quote shows the expected time for the route you choose."}},{"@type":"Question","name":"What happens if a cross-chain swap fails?","acceptedAnswer":{"@type":"Answer","text":"If a transaction fails on the source chain, your tokens stay in your wallet and you only lose the gas spent. If a failure happens mid-route, what you receive depends on the bridge used, which may refund or deliver an alternate token. Track the transaction until it completes."}}]}]}
+</script>
 <style>
-:root{--bg:#110C18;--surface:#1B1326;--text:#EFE9F6;--muted:#998AA8;--accent:#B57BFA;--accent-ink:#160A24;--radius:10px;--display:"Sora";--body:"IBM Plex Sans"}
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#f3f6f7;--card:#fff;--ink:#0e1a1c;--muted:#737b88;--faint:#aeb4bf;
+ --line:#e7eeef;--line-2:#dce5e7;--panel:#f5f8f9;--panel-2:#eaf0f1;
+ --accent:#0d6f78;--accent-hover:#0a5c64;--accent-ink:#0b6770;--accent-soft:#def3f4;--accent-on:#ffffff;--promo:#e8f6f7;--text-2:#4b5563;
+ --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:.22em}
-a:hover{text-decoration-thickness:2px}
-button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-::selection{background:var(--accent);color:var(--accent-ink)}
-.ca4c65e{width:min(1180px,calc(100% - 64px));margin-inline:auto}
-.c8bd1e2{position:absolute;top:1rem;left:1rem;z-index:5;padding:.6rem 1rem;background:var(--surface);border-radius:var(--radius);transform:translateY(-200%)}
-.c8bd1e2:focus{transform:translateY(0)}
-.c3a5683{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:96px;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.cba7d16{display:inline-flex;align-items:center;gap:.7rem;color:var(--text);font:650 1.1rem/1.2 var(--display);text-decoration:none}
-.c0c0bac{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--accent-ink);border-radius:calc(var(--radius) * .6)}
-.c0c0bac svg{width:22px;height:22px;fill:none;stroke:var(--accent-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c695f46{display:flex;align-items:center;gap:1.7rem}
-.c695f46>a:not(.c4f701e){color:var(--muted);font-size:.9rem;text-decoration:none}
-.c695f46>a:hover{color:var(--text)}
-.c4f701e{padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:.9rem;font-weight:650;text-decoration:none}
-.c7c88d6{padding-top:1.8rem;font-size:.82rem;color:var(--muted)}
-.cd52cd8{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none;color:var(--muted);font-size:.82rem}
-.cd52cd8 ol,.cd52cd8 ul{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
-.cd52cd8 a{color:var(--muted)}
-.cd52cd8 [aria-current]{color:var(--text)}
-.cdb43f0{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding:2.25rem 0 3.5rem}
-.c4c682e{min-width:0}
-.c41c163{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;color:var(--muted);font-size:.88rem}
-.c41c163::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent)}
-h1{margin:0;font:550 clamp(2.6rem,4.9vw,4.65rem)/1.07 var(--display);letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
-h1 a{color:var(--accent)}
-.c750cdd{max-width:48ch;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.07rem;line-height:1.8}
-.c74711a{display:inline-flex;justify-content:center;align-items:center;gap:1.6rem;min-height:54px;padding:.9rem 1.4rem;border:1px solid color-mix(in srgb,var(--accent) 70%,var(--text));border-radius:var(--radius);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 88%,var(--text)));color:var(--accent-ink);font-weight:650;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .2s ease,box-shadow .2s ease}
-.c74711a:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 28%,transparent)}
-.c835bdb{font-size:1.25rem;line-height:1}
-.c26f3b8{margin:1rem 0 0;color:var(--muted);font-size:.8rem}
-.c4c2bb7{position:relative;min-width:0;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 15%,transparent);border-radius:calc(var(--radius) + 12px);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 14%,var(--bg)),color-mix(in srgb,var(--accent) 3%,var(--bg)));box-shadow:0 30px 70px -25px color-mix(in srgb,var(--text) 20%,transparent)}
-.cd3a7ff{padding:clamp(1.25rem,3vw,2rem);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:var(--radius);background:var(--surface);box-shadow:0 4px 14px color-mix(in srgb,var(--text) 4%,transparent)}
-.c506ab6{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.65rem}
-.c506ab6 h2{margin:0;font:600 1.2rem/1.3 var(--display);letter-spacing:-.025em}
-.c8de3c1{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent);font-size:.72rem;white-space:nowrap}
-.c8de3c1::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.c193af5{display:block;margin-bottom:.5rem;font-size:.83rem;font-weight:600}
-.c7fe41f{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);border-radius:var(--radius);background:var(--bg);transition:border-color .2s ease}
-.c7fe41f:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
-.c7fe41f input{width:100%;min-width:0;padding:.25rem 0;border:0;background:var(--bg);color:var(--text);font:550 2rem/1.3 var(--display);font-variant-numeric:tabular-nums}
-.c7fe41f input:focus-visible{outline-offset:2px}
-.c703592{color:var(--muted);font-size:.8rem}
-.c9c6491{margin:.5rem 0 1.3rem;color:var(--muted);font-size:.74rem}
-.c0de39f{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center;gap:.6rem;padding:1.1rem 0;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
-.cf64007{display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:0;color:var(--muted);font-size:.75rem}
-.ce15e84{display:flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;overflow-wrap:anywhere;color:var(--text);font-weight:600}
-.ce15e84 img,.ce15e84 svg{display:block;max-width:100%;width:auto;height:44px;object-fit:contain}
-.c647e06{display:grid;place-items:center;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:50%;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--accent)}
-.c4b42d5{padding:1.4rem 0 .25rem}
-.c4a6229{margin:0;color:var(--muted);font-size:.8rem}
-.c5c2ef8{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.3rem 0 1rem}
-.c5c2ef8 output{font:550 clamp(1.65rem,3vw,2.5rem)/1.2 var(--display);letter-spacing:-.045em;color:var(--text);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.c79cf34{display:grid;gap:.45rem;margin:0 0 1.2rem;font-size:.8rem}
-.c79cf34>div{display:flex;justify-content:space-between;gap:1rem}
-.c79cf34 dt{color:var(--muted)}
-.c79cf34 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.cd3a7ff .c74711a{width:100%;justify-content:space-between;min-height:50px;font-size:.9rem}
-.c82ec05{margin:1rem 0 0;color:var(--muted);font-size:.73rem;line-height:1.65}
-.c2c0b1d{margin:.6rem 0 0;color:var(--text);font-size:.8rem;font-weight:600}
-.c2c0b1d:empty{display:none}
-.cedef09{padding:2.1rem 2.3rem;margin-bottom:4.5rem;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius);background:linear-gradient(115deg,var(--surface),color-mix(in srgb,var(--accent) 4%,var(--surface)))}
-.cbc5f00{margin:0 0 1.3rem;font:550 1.5rem/1.3 var(--display);letter-spacing:-.035em}
-.c4f2f6b{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
-.c4f2f6b caption{text-align:left;padding:0 0 1rem;color:var(--muted)}
-.c4f2f6b th,.c4f2f6b td{padding:1rem .9rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent);vertical-align:top;overflow-wrap:anywhere}
-.c4f2f6b th{font-weight:600;color:var(--text)}
-.c4f2f6b td{color:var(--muted)}
-.c4f2f6b th:first-child,.c4f2f6b td:first-child{padding-left:0}
-.c4f2f6b tr:last-child>*{border-bottom:0}
-.c4f2f6b thead th{font-size:.82rem;color:var(--muted)}
-.c54a08e{max-width:820px;margin-inline:auto}
-.c78067e{padding:0 0 2.6rem;margin:0 0 2.6rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent);scroll-margin-top:2rem}
-.cf9281f{margin:0 0 1.1rem;font:550 clamp(1.7rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere}
-.c9ebab5{color:var(--muted);font:400 1rem/1.85 var(--body);overflow-wrap:anywhere}
-.c9ebab5 p{margin:0 0 1.15rem}
-.c9ebab5 h3,.c9ebab5 h4{margin:1.6rem 0 .65rem;color:var(--text);font:600 1.25rem/1.4 var(--display)}
-.c9ebab5 strong{color:var(--text);font-weight:600}
-.c9ebab5 ul,.c9ebab5 ol{padding-left:1.4rem}
-.c9ebab5 li{padding-left:.3rem;margin:.5rem 0}
-.c9ebab5 li::marker{color:var(--accent)}
-.c9ebab5 blockquote{margin:1.5rem 0;padding:1rem 1.4rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--text)}
-.c9ebab5 img{max-width:100%;height:auto;border-radius:var(--radius)}
-.c9ebab5>:last-child{margin-bottom:0}
-.cd9166a{margin:.8rem 0;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.c26d2c4{position:relative;display:block;padding:1.25rem 3.5rem 1.25rem 1.4rem;cursor:pointer;list-style:none;color:var(--text);font:550 1.05rem/1.5 var(--display)}
-.c26d2c4::-webkit-details-marker{display:none}
-.c26d2c4::after{content:"+";position:absolute;right:1.4rem;top:1.25rem;color:var(--accent);font:400 1.4rem/1.1 var(--body)}
-.cd9166a[open]>.c26d2c4::after,.cd9166a details[open]>.c26d2c4::after{content:"−"}
-.cd9166a[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.c26d2c4:focus-visible{outline-offset:-5px;border-radius:var(--radius)}
-.c2d4cea{padding:0 1.4rem 1.4rem;color:var(--muted);font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
-.c2d4cea>:first-child{margin-top:0}
-.c2d4cea>:last-child{margin-bottom:0}
-.c8ad125{max-width:820px;margin:3.5rem auto 0;padding-top:2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.c506f13{display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
-.c1f23a3{padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:var(--radius);background:var(--surface);color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
-.c1f23a3 a{color:var(--text);text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-a.c1f23a3{display:block;color:var(--text)}
-.c756ca8{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:4rem;padding:1.75rem 0 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:.8rem}
-.c756ca8 p{margin:0}
-.c756ca8 a{color:var(--muted)}
-@media(min-width:1500px){.cdb43f0{padding-top:2.75rem;padding-bottom:4rem}}
-@media(max-width:850px){.cdb43f0{grid-template-columns:1fr;gap:2.5rem;padding-top:2.5rem;padding-bottom:3rem}.c4c682e{max-width:640px}.c4c2bb7{width:100%;max-width:560px;justify-self:center}h1{font-size:clamp(2.5rem,7vw,4rem)}.c750cdd{max-width:58ch}.cedef09{margin-bottom:3rem}.c695f46{gap:1rem}}
-@media(max-width:540px){.ca4c65e{width:calc(100% - 32px)}.c3a5683{min-height:78px;gap:.75rem}.cba7d16{font-size:.95rem;gap:.5rem}.c0c0bac{width:30px;height:30px}.c695f46>a:not(.c4f701e){display:none}.c4f701e{padding:.5rem .75rem;font-size:.8rem}.c7c88d6{padding-top:1.25rem}.cdb43f0{padding-top:2rem;gap:2rem}h1{font-size:2.65rem}.c750cdd{font-size:1rem}.c4c682e>.c74711a{width:100%}.c26f3b8{text-align:center}.c4c2bb7{padding:8px;border-radius:calc(var(--radius) + 8px)}.cd3a7ff{padding:1.2rem}.cedef09{padding:1.4rem 1.1rem}.c4f2f6b{display:block;overflow-x:auto}.c4f2f6b th,.c4f2f6b td{min-width:125px;padding:.8rem .65rem}.c26d2c4{padding-left:1rem}.c2d4cea{padding-left:1rem;padding-right:1rem}.c756ca8{align-items:flex-start;flex-direction:column;margin-top:3rem}.c78067e{margin-bottom:2rem;padding-bottom:2rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.c74711a:hover{transform:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
 </style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
-<body id="top">
-<a class="c8bd1e2" href="#content">Skip to content</a>
-<header class="ca4c65e">
-<nav class="c3a5683" aria-label="Main navigation">
-<a class="cba7d16" href="#top"><span class="c0c0bac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>Swap guide</a>
-<div class="c695f46"><a href="#key-facts">Key facts</a><a href="#sources">Sources</a><a class="c4f701e" href="dashboard/">Swap <span aria-hidden="true">↗</span></a></div>
-</nav>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="CrossChain Swap home"><img src="icon.svg" alt=""><span>CrossChain Swap</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">What is it</a>
+    <a href="#compare">One flow vs manual</a>
+    <a href="#how">How to swap</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/net-ethereum.svg" alt=""><span>Ethereum</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
 </header>
-<div class="ca4c65e">
-<div class="c7c88d6"><nav class="cd52cd8" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Swaps</span> <span>/</span> <span>Cross-Chain Swap</span></nav></div>
-<section class="cdb43f0" aria-labelledby="hero-title">
-<div class="c4c682e">
-<p class="c41c163">Plan your swap</p>
-<h1 id="hero-title">Cross-Chain <em>Swap</em>.</h1>
-<p class="c750cdd">A Cross-Chain Swap trades a token on one chain for a different token on another chain in a single flow, combining a bridge transfer and a token swap into one route instead of two separate actions. You start on Ethereum holding ETH or a stablecoin, finish on Polygon holding the token you actually wanted, and never manually bridge first and swap second. The route shows the amount you will receive, the fees on both legs, and the estimated time before you sign anything, and your tokens stay in your own wallet the entire way.</p>
-<a class="c74711a" href="dashboard/">Swap <span class="c835bdb" aria-hidden="true">↗</span></a>
-<p class="c26f3b8">Compare the route. Estimate the rate.</p>
-</div>
-<aside class="c4c2bb7" aria-labelledby="estimator-title">
-<div class="cd3a7ff">
-<div class="c506ab6"><h2 id="estimator-title">Swap estimator</h2><span class="c8de3c1">Live estimate</span></div>
-<label class="c193af5" for="amount">You pay</label>
-<div class="c7fe41f"><input id="amount" type="number" inputmode="decimal" min="1" max="1000000000" step="0.01" value="1000" aria-describedby="amount-help amount-error"><span class="c703592">units</span></div>
-<p class="c9c6491" id="amount-help">Enter 1–1,000,000,000 units, up to two decimal places.</p>
-<p class="c2c0b1d" id="amount-error" aria-live="polite"></p>
-<div class="c0de39f" aria-label="Swap route">
-<div class="cf64007"><span>From</span><div class="ce15e84"><img src="assets/tokens/eth.svg" alt="Ethereum" width="28" height="28"></div></div>
-<span class="c647e06" aria-hidden="true">→</span>
-<div class="cf64007"><span>To</span><div class="ce15e84"><img src="assets/tokens/polygon.svg" alt="Polygon" width="28" height="28"></div></div>
-</div>
-<div class="c4b42d5" aria-live="polite" aria-atomic="true">
-<p class="c4a6229">Estimated amount received</p>
-<div class="c5c2ef8"><output id="received" for="amount">998.25</output><span class="c703592">units</span></div>
-<dl class="c79cf34">
-<div><dt>Estimated fee</dt><dd><output id="fee" for="amount">1.75</output> units</dd></div>
-<div><dt>Estimated time</dt><dd><output id="time" for="amount">5–7 min</output></dd></div>
-</dl>
-</div>
-<a class="c74711a" href="dashboard/">Swap <span class="c835bdb" aria-hidden="true">→</span></a>
-<p class="c82ec05">Fee = 0.15% of the amount + 0.25 units. Time starts at 2–4 minutes, adding one minute for every tenfold increase from 1 unit, rounded up.</p>
-<noscript><p class="c9c6491">Enable JavaScript to update the estimate as you change the amount.</p></noscript>
-</div>
-</aside>
-</section>
-<section class="cedef09" id="key-facts" aria-labelledby="facts-title">
-<h2 class="cbc5f00" id="facts-title">Key facts</h2>
-<table class="c4f2f6b"><tbody><tr><th scope="row">What moves</th><td>Any supported token, source chain to destination chain</td></tr>
-<tr><th scope="row">Underlying mechanism</th><td>Bridge transfer + token swap, merged into one route</td></tr>
-<tr><th scope="row">Routing</th><td>Aggregated across multiple bridges and DEXs for best output</td></tr>
-<tr><th scope="row">Fees</th><td>Source gas + bridge fee + destination swap fee, shown upfront</td></tr>
-<tr><th scope="row">Settlement time</th><td>Minutes to roughly 20-30 minutes depending on route</td></tr>
-<tr><th scope="row">Custody</th><td>Self-custody — your wallet holds the tokens throughout</td></tr></tbody></table>
-</section>
-<main class="c54a08e" id="content">
-<section class="c78067e"><h2 class="cf9281f">What Is a Cross-Chain Swap?</h2><div class="c9ebab5"><strong>A Cross-Chain Swap lets you trade a token on one network for a different token on another network in one signed flow, instead of bridging first and swapping afterward as two separate transactions.</strong> You choose the token and chain you hold and the token and chain you want, and a routing engine works out whether to swap before bridging, bridge before swapping, or split the trade across several steps behind the scenes. From where you sit, it still looks like a single quote, a single confirmation, and one or two signatures.<h3>Swap vs Bridge: what is different</h3>A plain bridge moves the same asset between chains — ETH on Ethereum becomes ETH (or a wrapped version) on Polygon. A Cross-Chain Swap goes further: it changes the asset itself as part of the move, so ETH on Ethereum can land as MATIC or USDC on Polygon without you ever holding an intermediate wrapped token in a separate step.<h3>How routing finds the best path</h3>Aggregators such as <a href="https://docs.li.fi/" rel="nofollow noopener" target="_blank">LI.FI's routing docs</a> and <a href="https://docs.socket.tech/" rel="nofollow noopener" target="_blank">Socket's documentation</a> describe how a router compares dozens of bridge-and-DEX combinations, scoring each by net output, fees and time, then returns the best one or two routes. You still see and approve the specific path before signing.<h3>Which tokens and chains are supported</h3>Coverage depends on the aggregator and the liquidity available on each side. Major pairs — ETH, major stablecoins, and large-cap tokens — route reliably between Ethereum and Polygon; smaller or newer tokens may have thinner liquidity on the destination chain, which widens the price impact the quote will show you before you confirm.</div></section>
-<section class="c78067e"><h2 class="cf9281f">How a Cross-Chain Swap Settles Under the Hood</h2><div class="c9ebab5">Even though you see one flow, a Cross-Chain Swap is built from two legs that settle separately. Understanding both halves explains why the fee and the timing look the way they do.<h3>The source-chain leg</h3>On the chain you start from, your token is either swapped into a bridgeable asset or locked directly, and that transaction pays the source chain's own gas — on Ethereum, that is the <a href="https://ethereum.org/en/developers/docs/gas/" rel="nofollow noopener" target="_blank">gas cost documented on ethereum.org</a>, which can be the largest single line item for a small trade.<h3>The destination-chain leg</h3>Once the bridge message is confirmed, the destination chain mints or releases the bridged asset and, if the route requires it, swaps it into your target token through a DEX on that side — on Polygon this final hop is cheap, since gas there runs a small fraction of Ethereum's.</div></section>
-<section class="c78067e"><h2 class="cf9281f">Fees on Both Sides of a Cross-Chain Swap</h2><div class="c9ebab5">A Cross-Chain Swap is priced as one quoted amount, but that number is built from fees on both legs plus the routing service's own margin. Reading the quote breakdown before you sign tells you exactly where the cost sits.<table><thead><tr><th>Fee component</th><th>Where it is charged</th><th>Typical size</th></tr></thead><tbody><tr><td>Source gas</td><td>Paying chain (e.g. Ethereum)</td><td>Highest when Ethereum is congested</td></tr><tr><td>Bridge / messaging fee</td><td>Protocol moving value across chains</td><td>Small, flat or percentage-based</td></tr><tr><td>Destination swap + gas</td><td>Receiving chain (e.g. Polygon)</td><td>Low — Polygon gas is cheap</td></tr></tbody></table></div></section>
-<section class="c78067e"><h2 class="cf9281f">Cross-Chain Swap Step by Step</h2><div class="c9ebab5">The sequence is the same across most aggregators, which is what makes a Cross-Chain Swap repeatable once you have done it a few times.<ul><li>Connect your self-custody wallet and pick the source chain and token you hold, and the destination chain and token you want.</li><li>Enter the amount; the router returns a quote showing the amount you will receive, total fees and estimated time.</li><li>Approve the source token for spending if it is an ERC-20 that has not been approved before.</li><li>Sign the transaction that starts the route and pay the source chain's gas.</li><li>Wait for the bridge leg to confirm, then the destination swap completes automatically and the target token lands in your wallet.</li></ul></div></section>
-<section class="c78067e"><h2 class="cf9281f">Settlement Time for a Cross-Chain Swap</h2><div class="c9ebab5">Most Ethereum-to-Polygon routes finish within a few minutes once Ethereum confirms the starting transaction, since Polygon's side of the route settles quickly. Routes through a slower bridge, or ones that queue behind an optimistic challenge window, can stretch to twenty or thirty minutes. The quote screen gives an estimate for the specific route selected, and you can track the pending transaction on <a href="https://etherscan.io/" rel="nofollow noopener" target="_blank">Etherscan</a> on the source side or on Polygon's own explorer once the destination leg lands. Rollups and bridges vary in how they finalize state; <a href="https://l2beat.com/" rel="nofollow noopener" target="_blank">L2BEAT's tracking of rollup risk and finality</a> is a useful reference if you want to understand why one route is faster than another.</div></section>
-<section class="c78067e"><h2 class="cf9281f">Self-Custody and Safety During a Cross-Chain Swap</h2><div class="c9ebab5">A properly built Cross-Chain Swap never takes custody of your tokens — contracts route value directly between your wallet addresses on each chain, and you sign every step.<h3>Checking the approval you grant</h3>Before signing, check which contract is receiving a token approval and whether it is limited to the swap amount or unlimited. A limited approval means a route can only ever move the amount you intended, which keeps a future bug or exploit in that one contract from touching the rest of your balance.<h3>Confirming the destination token</h3>Verify the destination token's contract address against a trusted source such as <a href="https://docs.polygon.technology/" rel="nofollow noopener" target="_blank">Polygon's own documentation</a> before you trust a balance that shows up after the swap. A token with the right name and the wrong contract address is a common scam pattern on new or thinly tracked pairs.</div></section>
-<section class="c78067e"><h2 class="cf9281f">Choosing a Route for Your Cross-Chain Swap</h2><div class="c9ebab5">When an aggregator offers more than one route for the same pair, compare them on net amount received after every fee, not on the headline rate or the fastest estimated time alone. A route with a slightly longer settlement but a meaningfully better net output is usually the better trade for anything beyond a trivial amount. For recurring Ethereum-to-Polygon activity, it is also worth noting which bridges a route relies on, since routes built on well-audited, widely used bridges carry less protocol risk than ones built on a brand-new path with little track record.</div></section><section class="c78067e c7d9760" id="related"><h2 class="cf9281f">Related tools</h2><div class="c9ebab5"><ul><li><a href="https://swap-aster.github.io/">Aster Swap</a></li><li><a href="https://silverswap-app.github.io/">SilverSwap</a></li><li><a href="https://optimism-dex.github.io/">Optimism DEX</a></li><li><a href="https://scroll-swap.github.io/">Scroll Swap</a></li><li><a href="https://polygon-swap.github.io/">Polygon Swap explained</a></li></ul></div></section>
-<details class="cd9166a"><summary class="c26d2c4">What exactly is a Cross-Chain Swap?</summary><div class="c2d4cea">It is a single flow that trades a token on one chain for a different token on another chain, combining a bridge transfer and a token swap so you do not need to run them as two separate manual steps.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">How is a Cross-Chain Swap different from just bridging?</summary><div class="c2d4cea">A plain bridge moves the same asset between chains. A Cross-Chain Swap changes the asset itself as part of the move, so you can start with ETH on Ethereum and end with a different token, such as MATIC or USDC, on Polygon.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">How long does a Cross-Chain Swap take?</summary><div class="c2d4cea">Most Ethereum-to-Polygon routes settle within a few minutes once the source transaction confirms. Routes through a slower bridge or an optimistic challenge window can take twenty to thirty minutes.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">What fees does a Cross-Chain Swap charge?</summary><div class="c2d4cea">You pay source-chain gas, a bridge or messaging fee, and a destination-chain swap plus gas fee. All three are rolled into the quoted amount you see before signing, so compare routes by net amount received rather than the headline rate.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">Do I keep custody of my tokens during a Cross-Chain Swap?</summary><div class="c2d4cea">Yes. A properly built route never takes custody — contracts move value directly between your own wallet addresses on each chain, and you sign every transaction yourself.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">Can a Cross-Chain Swap fail partway through?</summary><div class="c2d4cea">It can stall if the destination leg cannot complete, but reputable routers are built to refund or deliver the bridged asset on the destination chain even if the final swap step fails, rather than losing the funds in between.</div></details>
-<details class="cd9166a"><summary class="c26d2c4">Which token pairs work best for a Cross-Chain Swap?</summary><div class="c2d4cea">Major pairs — ETH, large stablecoins and large-cap tokens — route reliably with tight pricing. Smaller or newer tokens can have thinner liquidity on the destination chain, which the quote will show as a larger price impact.</div></details>
+
+<main>
+  <section class="hero">
+    <h1>CrossChain Swap</h1>
+
+    <section class="card" aria-label="CrossChain Swap">
+      <div class="tabs">
+        <button class="tab on" type="button">Swap</button>
+        <button class="tab" type="button">History</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+
+      <div class="promo">
+        <div class="promo-txt">
+          <h2 class="promo-h">Swap tokens across chains in one flow</h2>
+          <p class="promo-sub">Pick a token on one chain and receive another on a different chain. You sign from your own wallet.</p>
+        </div>
+        <div class="promo-grid" aria-hidden="true">
+          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
+          <span class="pico"><img src="assets/net-arbitrum.svg" alt=""></span>
+          <span class="pico"><img src="assets/net-base.svg" alt=""></span>
+          <span class="pico"><img src="assets/net-polygon.svg" alt=""></span>
+        </div>
+      </div>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Swap</a></div>
+    </section>
+  </section>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about cross-chain swaps</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a cross-chain swap is</h2>
+<p>A <strong>cross-chain swap</strong> turns a token on one blockchain into a different token on another blockchain in a single flow, for example ETH on Ethereum into USDC on Arbitrum, or USDT on Polygon into ETH on Base. CrossChain Swap is a non-custodial interface for that: you pick both sides, review a quote and sign from your own wallet.</p>
+<h3>Source chain and destination chain</h3>
+<p>The <em>source chain</em> is where your tokens are now and where you sign. The <em>destination chain</em> is where the token you asked for arrives, at the same wallet address in most cases. The two chains do not share state, so something has to carry value between them.</p>
+<h3>A route is swap + bridge (+ swap)</h3>
+<p>Bridge and DEX aggregators search for a route that does the job. A route may swap your token into one the bridge supports, move it across the bridge, and then swap again on the destination chain into the token you chose. Some routes need only a bridge, others need one or both swaps.</p>
+<h3>The destination amount is an estimate</h3>
+<p>The quote shows the amount you should receive, not a guarantee. Prices, pool depth and bridge fees can move between quote and settlement, so treat the destination amount as an estimate with a minimum shown by the route.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>One flow vs manual</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>One flow vs bridge-then-swap</h2>
+<p>You can reach the same result by hand: bridge a token, wait for it to arrive, then swap it on the destination chain. A cross-chain swap packages those steps into one routed flow.</p>
+<div class="tbl"><table><caption>Cross-chain swap vs bridge-then-swap manually</caption><thead><tr><th scope="col"></th><th scope="col">Cross-chain swap</th><th scope="col">Bridge, then swap manually</th></tr></thead><tbody><tr><th scope="row">Steps</th><td>pick both tokens, review one quote, sign</td><td>bridge, wait, switch network, open a DEX, swap</td></tr><tr><th scope="row">Transactions</th><td>usually one to sign on the source chain, plus an approval if the token needs it</td><td>at least two on two chains, plus approvals</td></tr><tr><th scope="row">Gas tokens needed</th><td>native token of the source chain; some routes include destination gas</td><td>native token on the source chain and on the destination chain</td></tr><tr><th scope="row">Failure handling</th><td>the route handles the leg in progress; refunds or alternate delivery depend on the bridge used</td><td>you notice and resolve a stuck or partial step yourself</td></tr></tbody></table></div>
+<h3>When manual still makes sense</h3>
+<p>If you want to bridge one token and decide later what to do with it, a plain bridge is simpler. A cross-chain swap fits when you already know the token you want on the other side.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to swap</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to make a cross-chain swap</h2>
+<h3>Quote and route</h3>
+<p>After you choose chains and tokens, aggregators compare routes and show the estimated destination amount, the fees and the expected time. You confirm the quote before anything is signed.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your wallet and choose the source chain and token you are selling.</li>
+<li>Choose the destination chain and the token you want to receive, then enter an amount.</li>
+<li>Review the route, the estimated destination amount, the fees and the gas shown in the quote.</li>
+<li>Approve the token once if it is an ERC-20 and this is your first swap of it, then sign the swap on the source chain.</li>
+<li>Track progress until the token arrives on the destination chain in your wallet.</li>
+</ol>
+<p>Make sure your wallet has the destination network added and that you are paying attention to the receiving address before you sign.</p></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a cross-chain swap costs</h2>
+<h3>Gas on the source chain</h3>
+<p>You pay gas on the source chain in that chain's native token, such as ETH on Ethereum or POL on Polygon. Holding the token you are selling does not cover gas, so keep a small native balance. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>.</p>
+<h3>Destination gas</h3>
+<p>Some routes include destination gas, so the final step runs without you holding the destination chain's native token. Others deliver the token and leave you to pay gas on that chain for your next move. The quote shows which applies.</p>
+<h3>Trading and bridge costs</h3>
+<p>The quote also reflects bridge fees, DEX or aggregator fees, price impact and slippage on any swap leg. These are folded into the destination amount rather than charged separately, which is why that amount is an estimate.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe across chains</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every transaction yourself. The interface routes and quotes; it never holds your funds or keys.</p>
+<h3>Before you sign</h3>
+<ul>
+<li>Check the source and destination chains and tokens. Lookalike tokens with the same ticker exist on many chains.</li>
+<li>Confirm the receiving address and the minimum amount shown in the quote.</li>
+<li>Approve only what you need, and revoke old <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> allowances you no longer use.</li>
+<li>Try a small amount first on a new route.</li>
+<li>Bridges and smart contracts can fail or be exploited, so risk is never zero.</li>
+</ul></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>CrossChain Swap FAQ</h2>
+<h3>What is a CrossChain Swap?</h3>
+<p>CrossChain Swap is a non-custodial interface for swapping a token on one chain for a different token on another chain in one flow. It routes through bridge and DEX aggregators, and you sign from your own wallet.</p>
+<h3>How is a cross-chain swap different from a bridge?</h3>
+<p>A bridge moves the same asset between chains. A cross-chain swap also changes the token, so you can start with ETH on Ethereum and end with USDC on Arbitrum. The route may combine a swap, a bridge and a second swap.</p>
+<h3>Is the amount I receive guaranteed?</h3>
+<p>No. The destination amount is an estimate based on current prices, liquidity and bridge fees. The quote shows the expected amount, and the final amount can differ if conditions move before the route completes.</p>
+<h3>Which token do I pay gas in?</h3>
+<p>Gas is paid on the source chain in its native token, for example ETH on Ethereum. Some routes include destination gas, and the quote shows whether yours does. If it does not, you will need the destination chain's native token for later transactions.</p>
+<h3>How long does a cross-chain swap take?</h3>
+<p>It depends on the route and the chains involved. Some bridges settle quickly, while native withdrawals from optimistic rollups to Ethereum can take about seven days. The quote shows the expected time for the route you choose.</p>
+<h3>What happens if a cross-chain swap fails?</h3>
+<p>If a transaction fails on the source chain, your tokens stay in your wallet and you only lose the gas spent. If a failure happens mid-route, what you receive depends on the bridge used, which may refund or deliver an alternate token. Track the transaction until it completes.</p></div></details>
+    </div>
+  </section>
 </main>
-<section class="c8ad125" id="sources" aria-labelledby="sources-title">
-<h2 class="cbc5f00" id="sources-title">Sources</h2>
-<ul class="c506f13"><li><a class="c1f23a3" href="https://docs.li.fi/" rel="nofollow noopener" target="_blank">LI.FI routing documentation</a></li>
-<li><a class="c1f23a3" href="https://docs.polygon.technology/" rel="nofollow noopener" target="_blank">Polygon documentation</a></li>
-<li><a class="c1f23a3" href="https://ethereum.org/en/developers/docs/gas/" rel="nofollow noopener" target="_blank">Ethereum gas documentation</a></li>
-<li><a class="c1f23a3" href="https://l2beat.com/" rel="nofollow noopener" target="_blank">L2BEAT</a></li></ul>
-</section>
-<footer class="c756ca8"><p>Updated Dec 08, 2026</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-</div>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 CrossChain Swap</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Cross-chain routes</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-(() => {
-  const amount = document.getElementById('amount');
-  const received = document.getElementById('received');
-  const fee = document.getElementById('fee');
-  const time = document.getElementById('time');
-  const error = document.getElementById('amount-error');
-  const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let timer;
-  function update() {
-    const value = amount.valueAsNumber;
-    if (!Number.isFinite(value) || !amount.validity.valid) {
-      amount.setAttribute('aria-invalid', 'true');
-      error.textContent = 'Enter an amount from 1 to 1,000,000,000 with up to two decimal places.';
-      received.value = '—';
-      fee.value = '—';
-      time.value = '—';
-      return;
-    }
-    amount.removeAttribute('aria-invalid');
-    error.textContent = '';
-    const amountCents = Math.round(value * 100);
-    const feeCents = Math.round(amountCents * 0.0015 + 25);
-    const minutes = 2 + Math.ceil(Math.log10(value));
-    received.value = format.format((amountCents - feeCents) / 100);
-    fee.value = format.format(feeCents / 100);
-    time.value = minutes + '–' + (minutes + 2) + ' min';
-  }
-  amount.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(update, 180);
-  });
-  amount.addEventListener('change', () => {
-    clearTimeout(timer);
-    update();
-  });
-  update();
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
 })();
 </script>
-</body>
-</html>
+</body></html>
